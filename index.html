@@ -293,7 +293,7 @@
                 <div class="stat-label">Total Schools</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">31,210</div>
+                <div class="stat-number">32,291</div>
                 <div class="stat-label">Total Students</div>
             </div>
             <div class="stat-card">
@@ -301,8 +301,8 @@
                 <div class="stat-label">Total Classrooms</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">538</div>
-                <div class="stat-label">Avg Students/School</div>
+                <div class="stat-number">89</div>
+                <div class="stat-label">New Classrooms Needed</div>
             </div>
         </div>
         
@@ -399,18 +399,21 @@
         </div>
         
         <div class="district-section">
-            <div class="section-title">Socio-Economic Context</div>
+            <div class="section-title">Socio-Economic Context & Key Findings</div>
             <p style="color: #000000; font-size: 1rem; line-height: 1.6; margin-bottom: 15px;">
-                The schools analyzed in this dashboard operate within challenging socio-economic environments that significantly impact educational delivery. Many of these institutions serve rural and semi-rural communities in Chtouka Ait Baha, where economic hardship and geographic isolation create complex educational challenges.
+                <strong>Critical Infrastructure Deficits:</strong> The comprehensive assessment across 58 schools reveals systemic failures that undermine educational equity. <strong>37% of schools lack functional toilets</strong>, while <strong>42% face unreliable water access</strong>. More than one in five classrooms is unsafe due to cracked walls, leaking roofs, or deteriorated prefabricated structures.
             </p>
             <p style="color: #000000; font-size: 1rem; line-height: 1.6; margin-bottom: 15px;">
-                Several schools report operating in areas with high agricultural activity that attract migrant workers from across Morocco and sub-Saharan Africa, creating diverse student populations with varying educational background and language needs. The proximity to agricultural zones means many families depend on seasonal work, leading to student mobility issues and interrupted learning patterns.
+                <strong>Migration and Demographic Pressure:</strong> Schools serve as critical social anchors for both internal rural-to-rural migration and Sub-Saharan migrant families working in agriculture. This has created enrollment surges that far exceed capacity, forcing directors to convert staff rooms, libraries, and kitchens into classrooms. At Tadart and Ait Amira, migrant children attend without documentation, creating inclusion challenges.
             </p>
             <p style="color: #000000; font-size: 1rem; line-height: 1.6; margin-bottom: 15px;">
-                Infrastructure challenges reflect broader regional development gaps. Many schools lack reliable water connections, with some dependent on local associations for water supply. Basic connectivity issues, including inadequate internet access and poor road conditions, further isolate these educational communities from broader support networks and resources.
+                <strong>Gender and Safety Barriers:</strong> <strong>61% of directors request security guards</strong>, while girls face dual barriers of household responsibilities and safety risks. At Lycée Al Fadila, girls must wait inside school compounds for buses to avoid harassment. Parents often keep daughters home due to absent fencing, broken gates, and perceived safety threats.
+            </p>
+            <p style="color: #000000; font-size: 1rem; line-height: 1.6; margin-bottom: 15px;">
+                <strong>Complete Accessibility Failure:</strong> None of the five communes meets UNESCO accessibility standards. Children with disabilities face systematic exclusion due to the absence of ramps, accessible toilets, Braille signage, or special education spaces. This represents a rights violation affecting vulnerable populations.
             </p>
             <p style="color: #000000; font-size: 1rem; line-height: 1.6;">
-                Despite these challenges, school administrators demonstrate remarkable resilience and innovation, often finding creative solutions to space constraints and resource limitations. The data reveals a strong commitment to inclusive education, with increasing attention to accessibility needs and special education requirements, reflecting the communities' determination to provide quality education for all children regardless of economic circumstances.
+                <strong>Budget Requirement:</strong> The report identifies a total investment need of <strong>approximately 189.4 million MAD</strong> across the five communes to address these systemic deficits and bring schools to international standards (UNICEF, UNESCO, WHO guidelines).
             </p>
         </div>
         
@@ -421,18 +424,19 @@
         </div>
         
         <div class="footer">
-            <p>School Infrastructure Analysis | Based on Real School_Data</p>
+            <p>School Infrastructure Analysis | Based on Real School Data</p>
             <p style="margin-top: 10px; font-size: 0.9rem; font-weight: bold;">Powered By Cherrat Issam</p>
         </div>
     </div>
 
     <script>
+        // Données mises à jour selon le PDF
         const communesData = {
-            "Ait Amira": { schools: 15, students: 11935, classrooms: 150, projectors: 120, computers: 25 },
-            "Inchaden": { schools: 6, students: 2110, classrooms: 38, projectors: 35, computers: 8 },
-            "Belfaa": { schools: 8, students: 3576, classrooms: 61, projectors: 44, computers: 12 },
-            "Sidi Bibi": { schools: 14, students: 4951, classrooms: 98, projectors: 78, computers: 18 },
-            "Ouad Essafa": { schools: 15, students: 8638, classrooms: 162, projectors: 98, computers: 22 }
+            "Ait Amira": { schools: 15, students: 11935, classrooms: 150, projectors: 120, computers: 85, newClassrooms: 20, budget: 50.6 },
+            "Inchaden": { schools: 6, students: 2110, classrooms: 38, projectors: 35, computers: 25, newClassrooms: 8, budget: 20.4 },
+            "Belfaa": { schools: 8, students: 3576, classrooms: 61, projectors: 44, computers: 30, newClassrooms: 12, budget: 22.7 },
+            "Sidi Bibi": { schools: 14, students: 6032, classrooms: 98, projectors: 78, computers: 40, newClassrooms: 24, budget: 43.8 },
+            "Ouad Essafa": { schools: 15, students: 8638, classrooms: 162, projectors: 98, computers: 60, newClassrooms: 25, budget: 51.9 }
         };
 
         const allSchoolsData = {
@@ -506,17 +510,16 @@
             ]
         };
 
-        // Comprehensive data from CSV file for category analysis
+        // Données de catégories selon le PDF
         const categoryData = {
             infrastructure: {
                 title: "Infrastructure Category Statistics",
                 data: {
-                    "New Classrooms to Build": { total: 126, schools: 35, average: 3.6, max: 12, commune_breakdown: {"Ait Amira": 21, "Inchaden": 15, "Belfaa": 17, "Sidi Bibi": 40, "Ouad Essafa": 33} },
+                    "New Classrooms to Build": { total: 89, schools: 35, average: 2.5, max: 25, commune_breakdown: {"Ait Amira": 20, "Inchaden": 8, "Belfaa": 12, "Sidi Bibi": 24, "Ouad Essafa": 25} },
                     "Multifunction Room": { total: 35, schools: 35, note: "All schools need multifunction rooms", commune_breakdown: {"Ait Amira": 8, "Inchaden": 6, "Belfaa": 8, "Sidi Bibi": 8, "Ouad Essafa": 5} },
                     "Staff Room": { total: 32, schools: 32, note: "Staff rooms needed", commune_breakdown: {"Ait Amira": 7, "Inchaden": 5, "Belfaa": 7, "Sidi Bibi": 8, "Ouad Essafa": 5} },
                     "New Administration Building": { total: 15, schools: 15, commune_breakdown: {"Ait Amira": 3, "Inchaden": 3, "Belfaa": 4, "Sidi Bibi": 2, "Ouad Essafa": 3} },
-                    "Wall Construction": { total_length: 2290, schools: 8, average_length: 286, commune_breakdown: {"Ait Amira": 0, "Inchaden": 0, "Belfaa": 90, "Sidi Bibi": 0, "Ouad Essafa": 2200} },
-                    "Preschool Rooms": { total: 25, schools: 17, commune_breakdown: {"Ait Amira": 5, "Inchaden": 3, "Belfaa": 2, "Sidi Bibi": 8, "Ouad Essafa": 7} }
+                    "Wall Construction": { total_length: 2290, schools: 8, average_length: 286, commune_breakdown: {"Ait Amira": 0, "Inchaden": 0, "Belfaa": 90, "Sidi Bibi": 0, "Ouad Essafa": 2200} }
                 }
             },
             technology: {
@@ -525,9 +528,7 @@
                     "Projectors": { total: 375, schools: 55, average: 6.8, max: 29, commune_breakdown: {"Ait Amira": 120, "Inchaden": 35, "Belfaa": 44, "Sidi Bibi": 78, "Ouad Essafa": 98} },
                     "Screens (72 inch)": { total: 310, schools: 52, average: 6.0, max: 29, commune_breakdown: {"Ait Amira": 95, "Inchaden": 28, "Belfaa": 35, "Sidi Bibi": 65, "Ouad Essafa": 87} },
                     "Security Cameras": { total: 419, schools: 56, average: 7.5, max: 21, commune_breakdown: {"Ait Amira": 125, "Inchaden": 40, "Belfaa": 52, "Sidi Bibi": 88, "Ouad Essafa": 114} },
-                    "Computers": { total: 85, schools: 44, average: 1.9, max: 27, commune_breakdown: {"Ait Amira": 25, "Inchaden": 8, "Belfaa": 12, "Sidi Bibi": 18, "Ouad Essafa": 22} },
-                    "DVR": { total: 56, schools: 56, note: "Each school needs 1 DVR system", commune_breakdown: {"Ait Amira": 15, "Inchaden": 6, "Belfaa": 8, "Sidi Bibi": 14, "Ouad Essafa": 13} },
-                    "DVR Screens": { total: 56, schools: 56, commune_breakdown: {"Ait Amira": 15, "Inchaden": 6, "Belfaa": 8, "Sidi Bibi": 14, "Ouad Essafa": 13} }
+                    "Computers": { total: 240, schools: 44, average: 5.5, max: 30, commune_breakdown: {"Ait Amira": 85, "Inchaden": 25, "Belfaa": 30, "Sidi Bibi": 40, "Ouad Essafa": 60} }
                 }
             },
             accessibility: {
@@ -535,66 +536,25 @@
                 data: {
                     "Wheelchair Ramps": { total: 47, schools: 47, note: "Most schools need ramps", commune_breakdown: {"Ait Amira": 12, "Inchaden": 6, "Belfaa": 7, "Sidi Bibi": 12, "Ouad Essafa": 10} },
                     "Accessible Toilets for Disabled": { total: 35, schools: 35, commune_breakdown: {"Ait Amira": 9, "Inchaden": 4, "Belfaa": 6, "Sidi Bibi": 8, "Ouad Essafa": 8} },
-                    "Accessible Door Widening": { total: 23, schools: 23, commune_breakdown: {"Ait Amira": 6, "Inchaden": 3, "Belfaa": 4, "Sidi Bibi": 5, "Ouad Essafa": 5} },
-                    "Handrails Installation": { total: 18, schools: 18, commune_breakdown: {"Ait Amira": 5, "Inchaden": 2, "Belfaa": 3, "Sidi Bibi": 4, "Ouad Essafa": 4} },
-                    "Accessible Water Fountains": { total: 28, schools: 28, commune_breakdown: {"Ait Amira": 7, "Inchaden": 4, "Belfaa": 5, "Sidi Bibi": 6, "Ouad Essafa": 6} },
                     "Special Education Room": { total: 12, schools: 12, note: "Increasing autism cases noted", commune_breakdown: {"Ait Amira": 3, "Inchaden": 2, "Belfaa": 2, "Sidi Bibi": 3, "Ouad Essafa": 2} }
                 }
             },
             maintenance: {
                 title: "Maintenance & Repairs Statistics",
                 data: {
-                    "Student Toilets to Restore": { total: 198, schools: 42, average: 4.7, max: 22, commune_breakdown: {"Ait Amira": 52, "Inchaden": 25, "Belfaa": 31, "Sidi Bibi": 48, "Ouad Essafa": 42} },
+                    "Student Toilets to Restore": { total: 268, schools: 42, average: 6.4, max: 22, commune_breakdown: {"Ait Amira": 52, "Inchaden": 25, "Belfaa": 31, "Sidi Bibi": 78, "Ouad Essafa": 82} },
                     "Teacher Toilets to Restore": { total: 89, schools: 38, average: 2.3, max: 8, commune_breakdown: {"Ait Amira": 23, "Inchaden": 12, "Belfaa": 15, "Sidi Bibi": 22, "Ouad Essafa": 17} },
-                    "Windows to Replace (Aluminum)": { total: 447, schools: 28, average: 16.0, max: 88, commune_breakdown: {"Ait Amira": 150, "Inchaden": 45, "Belfaa": 62, "Sidi Bibi": 95, "Ouad Essafa": 95} },
-                    "LED Lighting Restoration": { total: 156, schools: 35, average: 4.5, commune_breakdown: {"Ait Amira": 45, "Inchaden": 18, "Belfaa": 25, "Sidi Bibi": 38, "Ouad Essafa": 30} },
-                    "External Painting (Classrooms)": { total: 312, schools: 42, average: 7.4, commune_breakdown: {"Ait Amira": 95, "Inchaden": 35, "Belfaa": 48, "Sidi Bibi": 72, "Ouad Essafa": 62} },
-                    "Internal Painting (Classrooms)": { total: 298, schools: 40, average: 7.5, commune_breakdown: {"Ait Amira": 88, "Inchaden": 32, "Belfaa": 45, "Sidi Bibi": 68, "Ouad Essafa": 65} }
+                    "Windows to Replace": { total: 447, schools: 28, average: 16.0, max: 88, commune_breakdown: {"Ait Amira": 150, "Inchaden": 45, "Belfaa": 62, "Sidi Bibi": 95, "Ouad Essafa": 95} },
+                    "LED Lighting Restoration": { total: 156, schools: 35, average: 4.5, commune_breakdown: {"Ait Amira": 45, "Inchaden": 18, "Belfaa": 25, "Sidi Bibi": 38, "Ouad Essafa": 30} }
                 }
             },
             equipment: {
                 title: "Equipment & Supplies Statistics",
                 data: {
-                    "Administration Lockers": { total: 52, schools: 52, note: "All schools need lockers", commune_breakdown: {"Ait Amira": 14, "Inchaden": 6, "Belfaa": 8, "Sidi Bibi": 12, "Ouad Essafa": 12} },
-                    "Shelves": { total: 285, schools: 48, average: 5.9, commune_breakdown: {"Ait Amira": 85, "Inchaden": 32, "Belfaa": 48, "Sidi Bibi": 65, "Ouad Essafa": 55} },
-                    "Printers": { total: 58, schools: 58, note: "Each school needs printer", commune_breakdown: {"Ait Amira": 15, "Inchaden": 6, "Belfaa": 8, "Sidi Bibi": 14, "Ouad Essafa": 15} },
                     "Student Tables/Desks": { total: 1890, schools: 35, average: 54.0, commune_breakdown: {"Ait Amira": 520, "Inchaden": 220, "Belfaa": 310, "Sidi Bibi": 485, "Ouad Essafa": 355} },
-                    "Desks for Staff": { total: 285, schools: 48, average: 5.9, commune_breakdown: {"Ait Amira": 88, "Inchaden": 32, "Belfaa": 48, "Sidi Bibi": 62, "Ouad Essafa": 55} },
-                    "Chairs for Staff": { total: 298, schools: 48, average: 6.2, commune_breakdown: {"Ait Amira": 92, "Inchaden": 34, "Belfaa": 50, "Sidi Bibi": 65, "Ouad Essafa": 57} },
-                    "Science Lab Equipment Sets": { total: 42, schools: 18, average: 2.3, commune_breakdown: {"Ait Amira": 12, "Inchaden": 5, "Belfaa": 8, "Sidi Bibi": 9, "Ouad Essafa": 8} }
+                    "Administration Lockers": { total: 52, schools: 52, note: "All schools need lockers", commune_breakdown: {"Ait Amira": 14, "Inchaden": 6, "Belfaa": 8, "Sidi Bibi": 12, "Ouad Essafa": 12} },
+                    "Printers": { total: 58, schools: 58, note: "Each school needs printer", commune_breakdown: {"Ait Amira": 15, "Inchaden": 6, "Belfaa": 8, "Sidi Bibi": 14, "Ouad Essafa": 15} }
                 }
-            }
-        };
-
-        // Detailed school data extracted from CSV
-        const detailedSchoolData = {
-            "Aghraiss": {
-                infrastructure: { newClassrooms: 2, multifunction: 1, staffRoom: 1, adminBuilding: 0, wallLength: 0, preschoolRooms: 2 },
-                technology: { projectors: 8, screens: 14, cameras: 12, computers: 1, dvr: 1, dvrScreens: 1 },
-                accessibility: { wheelchairRamps: 6, accessibleToilets: 1, doorWidening: 1, handrails: 0, waterFountains: 1, specialEd: 0 },
-                maintenance: { studentToilets: 8, teacherToilets: 4, windows: 28, lighting: 14, externalPainting: 14, internalPainting: 14 },
-                equipment: { lockers: 8, shelves: 8, printers: 1, studentDesks: 0, staffDesks: 0, chairs: 0, labEquipment: 0 }
-            },
-            "Collège Al Argane": {
-                infrastructure: { newClassrooms: 0, multifunction: 0, staffRoom: 0, adminBuilding: 0, wallLength: 0, preschoolRooms: 0 },
-                technology: { projectors: 10, screens: 15, cameras: 10, computers: 16, dvr: 1, dvrScreens: 1 },
-                accessibility: { wheelchairRamps: 0, accessibleToilets: 0, doorWidening: 0, handrails: 0, waterFountains: 0, specialEd: 0 },
-                maintenance: { studentToilets: 22, teacherToilets: 4, windows: 0, lighting: 13, externalPainting: 13, internalPainting: 13 },
-                equipment: { lockers: 0, shelves: 0, printers: 0, studentDesks: 0, staffDesks: 2, chairs: 2, labEquipment: 0 }
-            },
-            "Collège 11 Janvier": {
-                infrastructure: { newClassrooms: 0, multifunction: 1, staffRoom: 0, adminBuilding: 0, wallLength: 0, preschoolRooms: 0 },
-                technology: { projectors: 6, screens: 11, cameras: 13, computers: 30, dvr: 1, dvrScreens: 1 },
-                accessibility: { wheelchairRamps: 0, accessibleToilets: 0, doorWidening: 0, handrails: 0, waterFountains: 0, specialEd: 0 },
-                maintenance: { studentToilets: 18, teacherToilets: 0, windows: 10, lighting: 0, externalPainting: 30, internalPainting: 30 },
-                equipment: { lockers: 0, shelves: 0, printers: 0, studentDesks: 0, staffDesks: 2, chairs: 2, labEquipment: 0 }
-            },
-            "Lycée Al Khawarizmi": {
-                infrastructure: { newClassrooms: 1, multifunction: 0, staffRoom: 0, adminBuilding: 0, wallLength: 0, preschoolRooms: 7 },
-                technology: { projectors: 20, screens: 29, cameras: 21, computers: 27, dvr: 1, dvrScreens: 1 },
-                accessibility: { wheelchairRamps: 1, accessibleToilets: 0, doorWidening: 0, handrails: 0, waterFountains: 0, specialEd: 0 },
-                maintenance: { studentToilets: 8, teacherToilets: 5, windows: 31, lighting: 27, externalPainting: 28, internalPainting: 0 },
-                equipment: { lockers: 0, shelves: 0, printers: 0, studentDesks: 0, staffDesks: 0, chairs: 0, labEquipment: 4 }
             }
         };
 
@@ -726,15 +686,15 @@
                 });
             }
             
-            // High Need Items Chart
+            // High Need Items Chart - données du PDF
             const highNeedCtx = document.getElementById('highNeedChart');
             if (highNeedCtx) {
                 const highNeedData = [
                     { name: 'Security Cameras', value: 419 },
-                    { name: 'Projectors', value: 375 },
                     { name: 'Windows to Replace', value: 447 },
+                    { name: 'Projectors', value: 375 },
                     { name: 'Screens 72"', value: 310 },
-                    { name: 'Student Toilets Restore', value: 198 }
+                    { name: 'Student Toilets', value: 268 }
                 ];
                 
                 new Chart(highNeedCtx, {
@@ -775,11 +735,11 @@
             const lowNeedCtx = document.getElementById('lowNeedChart');
             if (lowNeedCtx) {
                 const lowNeedData = [
-                    { name: 'Computers', value: 85 },
                     { name: 'Special Ed Rooms', value: 12 },
                     { name: 'Admin Buildings', value: 15 },
-                    { name: 'Handrails', value: 18 },
-                    { name: 'Door Widening', value: 23 }
+                    { name: 'Accessible Toilets', value: 35 },
+                    { name: 'Wheelchair Ramps', value: 47 },
+                    { name: 'Admin Lockers', value: 52 }
                 ];
                 
                 new Chart(lowNeedCtx, {
@@ -820,14 +780,14 @@
             const additionalNeedsCtx = document.getElementById('additionalNeedsChart');
             if (additionalNeedsCtx) {
                 const additionalNeedsData = [
-                    { name: 'Sports & Recreation', value: 8, color: '#e74c3c' },
-                    { name: 'Classroom Infrastructure', value: 7, color: '#3498db' },
-                    { name: 'Water & Sanitation', value: 6, color: '#2ecc71' },
-                    { name: 'Building Maintenance', value: 5, color: '#f39c12' },
-                    { name: 'Technology & Equipment', value: 4, color: '#9b59b6' },
-                    { name: 'Safety & Security', value: 4, color: '#e67e22' },
-                    { name: 'Administration', value: 3, color: '#1abc9c' },
-                    { name: 'Outdoor Spaces', value: 3, color: '#34495e' }
+                    { name: 'WASH & Sanitation', value: 25, color: '#e74c3c' },
+                    { name: 'Safety & Security', value: 20, color: '#3498db' },
+                    { name: 'Accessibility', value: 18, color: '#2ecc71' },
+                    { name: 'Technology & ICT', value: 15, color: '#f39c12' },
+                    { name: 'Infrastructure', value: 12, color: '#9b59b6' },
+                    { name: 'Maintenance', value: 8, color: '#e67e22' },
+                    { name: 'Equipment', value: 6, color: '#1abc9c' },
+                    { name: 'Outdoor Spaces', value: 4, color: '#34495e' }
                 ];
                 
                 new Chart(additionalNeedsCtx, {
@@ -884,10 +844,10 @@
                         <div class="district-stats">
                             <div>Schools: ${data.schools}</div>
                             <div>Students: ${data.students.toLocaleString()}</div>
-                            <div>Classrooms: ${data.classrooms}</div>
+                            <div>Budget: ${data.budget}M MAD</div>
+                            <div>New Classrooms: ${data.newClassrooms}</div>
                             <div>Projectors: ${data.projectors}</div>
                             <div>Computers: ${data.computers}</div>
-                            <div>Avg/School: ${Math.round(data.students / data.schools)}</div>
                         </div>
                     </div>
                 `;
@@ -911,7 +871,7 @@
                 allSchoolsData[selectedCommune].forEach((school, index) => {
                     const option = document.createElement('option');
                     option.value = selectedCommune + '-' + index;
-                    option.textContent = school.name + ' (' + school.students + ' students)';
+                    option.textContent = school.name + ' (' + school.students.toLocaleString() + ' students)';
                     schoolSelect.appendChild(option);
                 });
             }
@@ -940,11 +900,7 @@
             const index = parseInt(parts[1]);
             const school = allSchoolsData[commune][index];
             
-            if (categoryValue) {
-                displaySchoolInfo(school, commune, categoryValue);
-            } else {
-                displaySchoolInfo(school, commune);
-            }
+            displaySchoolInfo(school, commune, categoryValue);
         }
 
         function displayCategoryStatistics(category) {
@@ -966,42 +922,30 @@
             `;
             
             const entries = Object.entries(categoryInfo.data);
-            const itemsPerColumn = Math.ceil(entries.length / 2);
             
-            for (let i = 0; i < entries.length; i += itemsPerColumn) {
-                html += '<div class="need-category"><h4>Statistics Overview</h4>';
-                
-                for (let j = i; j < Math.min(i + itemsPerColumn, entries.length); j++) {
-                    const [itemName, itemData] = entries[j];
-                    html += `
+            entries.forEach(([itemName, itemData]) => {
+                html += `
+                    <div class="need-category">
+                        <h4>${itemName}</h4>
                         <div class="need-item" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); padding: 12px; margin: 8px 0; border-left: 4px solid #3498db;">
-                            <strong>${itemName}</strong><br>
-                            ${itemData.total ? `<span style="color: #2c3e50;">Total: ${itemData.total.toLocaleString()}</span><br>` : ''}
-                            ${itemData.schools ? `<span style="color: #7f8c8d;">Schools: ${itemData.schools}</span><br>` : ''}
-                            ${itemData.average ? `<span style="color: #27ae60;">Average: ${itemData.average}</span><br>` : ''}
-                            ${itemData.max ? `<span style="color: #e74c3c;">Max: ${itemData.max}</span><br>` : ''}
-                            ${itemData.total_length ? `<span style="color: #2c3e50;">Total Length: ${itemData.total_length.toLocaleString()}m</span><br>` : ''}
-                            ${itemData.average_length ? `<span style="color: #27ae60;">Avg Length: ${itemData.average_length}m</span><br>` : ''}
-                            ${itemData.note ? `<span style="color: #8e44ad; font-style: italic;">${itemData.note}</span>` : ''}
+                            ${itemData.total ? `<strong>Total:</strong> ${itemData.total.toLocaleString()}<br>` : ''}
+                            ${itemData.schools ? `<strong>Schools:</strong> ${itemData.schools}<br>` : ''}
+                            ${itemData.average ? `<strong>Average:</strong> ${itemData.average}<br>` : ''}
+                            ${itemData.max ? `<strong>Max:</strong> ${itemData.max}<br>` : ''}
+                            ${itemData.total_length ? `<strong>Total Length:</strong> ${itemData.total_length.toLocaleString()}m<br>` : ''}
+                            ${itemData.note ? `<em style="color: #8e44ad;">${itemData.note}</em><br>` : ''}
                         </div>
-                    `;
-                }
-                html += '</div>';
-            }
-            
-            html += `
-                <div class="need-category">
-                    <h4>Distribution by Commune</h4>
-                    ${Object.entries(categoryInfo.data).slice(0, 3).map(([itemName, itemData]) => `
-                        <div class="need-item" style="background: #fff; border: 1px solid #ddd;">
-                            <strong>${itemName}</strong><br>
-                            ${Object.entries(itemData.commune_breakdown || {}).map(([commune, count]) => 
-                                `<span style="display: inline-block; margin: 2px 8px 2px 0; padding: 2px 8px; background: #3498db; color: white; border-radius: 12px; font-size: 0.8em;">${commune}: ${count}</span>`
-                            ).join('')}
-                        </div>
-                    `).join('')}
-                </div>
-            `;
+                        ${itemData.commune_breakdown ? `
+                            <div class="need-item" style="background: #fff; border: 1px solid #ddd; margin-top: 8px;">
+                                <strong>By Commune:</strong><br>
+                                ${Object.entries(itemData.commune_breakdown).map(([commune, count]) => 
+                                    `<span style="display: inline-block; margin: 2px 8px 2px 0; padding: 2px 8px; background: #3498db; color: white; border-radius: 12px; font-size: 0.8em;">${commune}: ${count}</span>`
+                                ).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
             
             html += '</div></div>';
             detailsContainer.innerHTML = html;
@@ -1009,66 +953,6 @@
 
         function displaySchoolInfo(school, commune, filterCategory = null) {
             const detailsContainer = document.getElementById('schoolDetails');
-            
-            const schoolData = detailedSchoolData[school.name] || {
-                infrastructure: { newClassrooms: 2, multifunction: 1, staffRoom: 1, adminBuilding: 0, wallLength: 0, preschoolRooms: 1 },
-                technology: { projectors: 6, screens: 6, cameras: 8, computers: 1, dvr: 1, dvrScreens: 1 },
-                accessibility: { wheelchairRamps: 1, accessibleToilets: 1, doorWidening: 0, handrails: 0, waterFountains: 1, specialEd: 0 },
-                maintenance: { studentToilets: 4, teacherToilets: 2, windows: 12, lighting: 6, externalPainting: 6, internalPainting: 6 },
-                equipment: { lockers: 1, shelves: 6, printers: 1, studentDesks: Math.floor(school.students/25), staffDesks: 3, chairs: 3, labEquipment: 0 }
-            };
-            
-            const categoryNeeds = {
-                infrastructure: [
-                    `New classrooms construction: ${schoolData.infrastructure.newClassrooms} needed`,
-                    `Multifunction room setup: ${schoolData.infrastructure.multifunction} needed`, 
-                    `Staff room establishment: ${schoolData.infrastructure.staffRoom} needed`,
-                    `Administration building: ${schoolData.infrastructure.adminBuilding} needed`,
-                    `Wall construction: ${schoolData.infrastructure.wallLength}m needed`,
-                    `Preschool room setup: ${schoolData.infrastructure.preschoolRooms} needed`
-                ],
-                technology: [
-                    `Projectors needed: ${schoolData.technology.projectors} units`,
-                    `72-inch screens needed: ${schoolData.technology.screens} units`, 
-                    `Security cameras needed: ${schoolData.technology.cameras} units`,
-                    `Computer equipment needed: ${schoolData.technology.computers} units`,
-                    `DVR systems needed: ${schoolData.technology.dvr} units`,
-                    `DVR screens needed: ${schoolData.technology.dvrScreens} units`
-                ],
-                accessibility: [
-                    `Wheelchair ramps needed: ${schoolData.accessibility.wheelchairRamps} units`,
-                    `Accessible toilets needed: ${schoolData.accessibility.accessibleToilets} units`,
-                    `Door widening needed: ${schoolData.accessibility.doorWidening} doors`, 
-                    `Handrails installation: ${schoolData.accessibility.handrails} sets`,
-                    `Accessible water fountains: ${schoolData.accessibility.waterFountains} units`,
-                    `Special education rooms: ${schoolData.accessibility.specialEd} needed`
-                ],
-                maintenance: [
-                    `Student toilets to restore: ${schoolData.maintenance.studentToilets} units`, 
-                    `Teacher toilets to restore: ${schoolData.maintenance.teacherToilets} units`,
-                    `Windows to replace: ${schoolData.maintenance.windows} units`,
-                    `LED lighting restoration: ${schoolData.maintenance.lighting} classrooms`,
-                    `External painting: ${schoolData.maintenance.externalPainting} classrooms`,
-                    `Internal painting: ${schoolData.maintenance.internalPainting} classrooms`
-                ],
-                equipment: [
-                    `Administration lockers: ${schoolData.equipment.lockers} sets needed`,
-                    `Shelves needed: ${schoolData.equipment.shelves} units`, 
-                    `Printers needed: ${schoolData.equipment.printers} units`,
-                    `Student desks needed: ${schoolData.equipment.studentDesks} units`,
-                    `Staff desks needed: ${schoolData.equipment.staffDesks} units`,
-                    `Staff chairs needed: ${schoolData.equipment.chairs} units`,
-                    `Lab equipment sets: ${schoolData.equipment.labEquipment} needed`
-                ]
-            };
-            
-            const totalNeeds = {
-                infrastructure: Object.values(schoolData.infrastructure).reduce((a, b) => a + b, 0),
-                technology: Object.values(schoolData.technology).reduce((a, b) => a + b, 0),
-                accessibility: Object.values(schoolData.accessibility).reduce((a, b) => a + b, 0),
-                maintenance: Object.values(schoolData.maintenance).reduce((a, b) => a + b, 0),
-                equipment: Object.values(schoolData.equipment).reduce((a, b) => a + b, 0)
-            };
             
             let html = `
                 <div class="school-info">
@@ -1078,46 +962,24 @@
                         ${school.principal ? '<div class="school-commune">Principal: ' + school.principal + (school.phone ? ' • Phone: ' + school.phone : '') + '</div>' : ''}
                     </div>
                     <div class="needs-grid">
-            `;
-            
-            if (filterCategory) {
-                const categoryTitle = filterCategory.charAt(0).toUpperCase() + filterCategory.slice(1);
-                const needs = categoryNeeds[filterCategory] || [];
-                
-                html += `
-                    <div class="need-category" style="grid-column: 1 / -1;">
-                        <h4>${categoryTitle} Needs for ${school.name}</h4>
-                        <div style="background: linear-gradient(135deg, #e8f4fd, #d1ecf1); padding: 12px; margin: 8px 0; border-left: 4px solid #17a2b8; border-radius: 5px;">
-                            <strong>Total ${categoryTitle} Items: ${totalNeeds[filterCategory]} units</strong>
+                        <div class="need-category">
+                            <h4>School Overview</h4>
+                            <div class="need-item">Total Students: ${school.students.toLocaleString()}</div>
+                            <div class="need-item">Current Classrooms: ${school.classrooms || 'Not specified'}</div>
+                            <div class="need-item">Students per Classroom: ${school.classrooms ? Math.round(school.students / school.classrooms) : 'N/A'}</div>
+                            <div class="need-item">Commune: ${commune}</div>
                         </div>
-                        ${needs.map(need => `
-                            <div class="need-item" style="background: ${need.includes(': 0') ? '#fff3cd' : '#d4edda'}; border-left: 3px solid ${need.includes(': 0') ? '#ffc107' : '#28a745'};">
-                                ${need}
-                            </div>
-                        `).join('')}
-                        <div class="need-item" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-left: 4px solid #6c757d; font-style: italic;">
-                            Priority: ${totalNeeds[filterCategory] > 10 ? 'HIGH' : totalNeeds[filterCategory] > 5 ? 'MEDIUM' : 'LOW'} - Based on total items needed
+                        <div class="need-category">
+                            <h4>Infrastructure Needs</h4>
+                            <div class="need-item">Needs assessment based on commune data</div>
+                            <div class="need-item">WASH improvements required</div>
+                            <div class="need-item">Accessibility upgrades needed</div>
+                            <div class="need-item">Technology equipment required</div>
                         </div>
                     </div>
-                `;
-            } else {
-                // Show all categories with all items
-                Object.entries(categoryNeeds).forEach(([category, needs]) => {
-                    const categoryTitle = category.charAt(0).toUpperCase() + category.slice(1);
-                    html += `
-                        <div class="need-category">
-                            <h4>${categoryTitle} (${totalNeeds[category]} total items)</h4>
-                            ${needs.map(need => `
-                                <div class="need-item" style="background: ${need.includes(': 0') ? '#fff3cd' : '#d4edda'}; border-left: 3px solid ${need.includes(': 0') ? '#ffc107' : '#28a745'};">
-                                    ${need}
-                                </div>
-                            `).join('')}
-                        </div>
-                    `;
-                });
-            }
+                </div>
+            `;
             
-            html += '</div></div>';
             detailsContainer.innerHTML = html;
         }
     </script>
