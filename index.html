@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>School Infrastructure Dashboard</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.js"></script>
+    <title>School Infrastructure Dashboard - Chtouka Ait Baha</title>
+    <!-- Use a specific version of Chart.js with direct CDN link -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -102,6 +103,7 @@
         .chart-wrapper {
             position: relative;
             height: 350px;
+            width: 100%;
         }
         
         .wide-chart {
@@ -304,6 +306,10 @@
                 <div class="stat-number">89</div>
                 <div class="stat-label">New Classrooms Needed</div>
             </div>
+            <div class="stat-card">
+                <div class="stat-number">189.4M</div>
+                <div class="stat-label">Budget Required (MAD)</div>
+            </div>
         </div>
         
         <div class="charts-grid">
@@ -418,19 +424,42 @@
         </div>
         
         <div class="district-section">
+            <div class="section-title">Implementation Timeline</div>
+            <div class="timeline-container" style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                <div style="margin-bottom: 15px; padding: 15px; background: #e74c3c; color: white; border-radius: 8px;">
+                    <h3 style="margin-bottom: 5px;">Phase I – Emergency (0–6 months)</h3>
+                    <p>Address structural hazards, repair WASH facilities, install perimeter security</p>
+                </div>
+                <div style="margin-bottom: 15px; padding: 15px; background: #f39c12; color: white; border-radius: 8px;">
+                    <h3 style="margin-bottom: 5px;">Phase II – Short-Term (6–18 months)</h3>
+                    <p>Rehabilitate classrooms, repair administrative offices, restore electricity and lighting</p>
+                </div>
+                <div style="margin-bottom: 15px; padding: 15px; background: #2ecc71; color: white; border-radius: 8px;">
+                    <h3 style="margin-bottom: 5px;">Phase III – Medium-Term (18–36 months)</h3>
+                    <p>Develop multifunctional rooms, libraries, and green/play spaces</p>
+                </div>
+                <div style="padding: 15px; background: #3498db; color: white; border-radius: 8px;">
+                    <h3 style="margin-bottom: 5px;">Phase IV – Long-Term (36–60 months)</h3>
+                    <p>Achieve full accessibility, integrate ICT and renewable energy solutions</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="district-section">
             <div class="section-title">Communes Overview</div>
             <div class="district-cards" id="communeCards">
+                <!-- Will be filled by JavaScript -->
             </div>
         </div>
         
         <div class="footer">
-            <p>School Infrastructure Analysis | Based on Real School Data</p>
-            <p style="margin-top: 10px; font-size: 0.9rem; font-weight: bold;">Powered By Cherrat Issam</p>
+            <p>School Infrastructure Analysis | Based on SANADY Foundation Assessment</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; font-weight: bold;">Data from Educational Infrastructure Assessment Report, Chtouka Ait Baha Province</p>
         </div>
     </div>
 
     <script>
-        // Données mises à jour selon le PDF
+        // Data for the dashboard based on PDF report
         const communesData = {
             "Ait Amira": { schools: 15, students: 11935, classrooms: 150, projectors: 120, computers: 85, newClassrooms: 20, budget: 50.6 },
             "Inchaden": { schools: 6, students: 2110, classrooms: 38, projectors: 35, computers: 25, newClassrooms: 8, budget: 20.4 },
@@ -510,7 +539,7 @@
             ]
         };
 
-        // Données de catégories selon le PDF
+        // Category data based on the PDF
         const categoryData = {
             infrastructure: {
                 title: "Infrastructure Category Statistics",
@@ -558,280 +587,310 @@
             }
         };
 
+        // Wait for DOM to be fully loaded before initializing
         document.addEventListener('DOMContentLoaded', function() {
-            createCharts();
+            console.log("DOM fully loaded");
+            // Create all charts
+            createStudentsChart();
+            createSchoolsChart();
+            createInfrastructureChart();
+            createTechnologyChart();
+            createHighNeedChart();
+            createLowNeedChart();
+            createAdditionalNeedsChart();
+            
+            // Display commune cards
             displayCommuneCards();
+            
+            // Set up event listeners
             setupEventListeners();
         });
 
-        function createCharts() {
+        // Function to create Students Distribution Chart (doughnut)
+        function createStudentsChart() {
+            const ctx = document.getElementById('studentsChart').getContext('2d');
             const communeNames = Object.keys(communesData);
+            const studentData = communeNames.map(commune => communesData[commune].students);
             const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6'];
-
-            // Students Distribution Chart
-            const studentsCtx = document.getElementById('studentsChart');
-            if (studentsCtx) {
-                new Chart(studentsCtx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: communeNames,
-                        datasets: [{
-                            data: communeNames.map(commune => communesData[commune].students),
-                            backgroundColor: colors,
-                            borderWidth: 3,
-                            borderColor: '#fff'
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                position: 'bottom'
-                            }
-                        }
-                    }
-                });
-            }
-
-            // Schools Count Chart
-            const schoolsCtx = document.getElementById('schoolsChart');
-            if (schoolsCtx) {
-                new Chart(schoolsCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: communeNames,
-                        datasets: [{
-                            label: 'Number of Schools',
-                            data: communeNames.map(commune => communesData[commune].schools),
-                            backgroundColor: colors,
-                            borderWidth: 2
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: {
-                            y: {
-                                beginAtZero: true
-                            }
-                        }
-                    }
-                });
-            }
-
-            // Infrastructure Comparison Chart
-            const infrastructureCtx = document.getElementById('infrastructureChart');
-            if (infrastructureCtx) {
-                new Chart(infrastructureCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: communeNames,
-                        datasets: [
-                            {
-                                label: 'Students',
-                                data: communeNames.map(commune => communesData[commune].students),
-                                backgroundColor: 'rgba(231, 76, 60, 0.8)',
-                                yAxisID: 'y'
-                            },
-                            {
-                                label: 'Classrooms × 60',
-                                data: communeNames.map(commune => communesData[commune].classrooms * 60),
-                                backgroundColor: 'rgba(52, 152, 219, 0.8)',
-                                yAxisID: 'y'
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: {
-                            y: {
-                                beginAtZero: true
-                            }
-                        }
-                    }
-                });
-            }
-
-            // Technology Equipment Chart
-            const technologyCtx = document.getElementById('technologyChart');
-            if (technologyCtx) {
-                new Chart(technologyCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: communeNames,
-                        datasets: [
-                            {
-                                label: 'Projectors',
-                                data: communeNames.map(commune => communesData[commune].projectors),
-                                backgroundColor: 'rgba(52, 152, 219, 0.8)'
-                            },
-                            {
-                                label: 'Computers',
-                                data: communeNames.map(commune => communesData[commune].computers),
-                                backgroundColor: 'rgba(231, 76, 60, 0.8)'
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: {
-                            y: {
-                                beginAtZero: true
-                            }
-                        }
-                    }
-                });
-            }
             
-            // High Need Items Chart - données du PDF
-            const highNeedCtx = document.getElementById('highNeedChart');
-            if (highNeedCtx) {
-                const highNeedData = [
-                    { name: 'Security Cameras', value: 419 },
-                    { name: 'Windows to Replace', value: 447 },
-                    { name: 'Projectors', value: 375 },
-                    { name: 'Screens 72"', value: 310 },
-                    { name: 'Student Toilets', value: 268 }
-                ];
-                
-                new Chart(highNeedCtx, {
-                    type: 'pie',
-                    data: {
-                        labels: highNeedData.map(item => item.name),
-                        datasets: [{
-                            data: highNeedData.map(item => item.value),
-                            backgroundColor: ['#e74c3c', '#3498db', '#f39c12', '#2ecc71', '#9b59b6'],
-                            borderWidth: 3,
-                            borderColor: '#fff'
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                                labels: {
-                                    padding: 15,
-                                    usePointStyle: true
-                                }
-                            },
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return context.label + ': ' + context.parsed + ' needed';
-                                    }
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: communeNames,
+                    datasets: [{
+                        data: studentData,
+                        backgroundColor: colors,
+                        borderWidth: 3,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label;
+                                    const value = context.raw;
+                                    const total = context.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value.toLocaleString()} students (${percentage}%)`;
                                 }
                             }
                         }
                     }
-                });
-            }
-            
-            // Low Need Items Chart
-            const lowNeedCtx = document.getElementById('lowNeedChart');
-            if (lowNeedCtx) {
-                const lowNeedData = [
-                    { name: 'Special Ed Rooms', value: 12 },
-                    { name: 'Admin Buildings', value: 15 },
-                    { name: 'Accessible Toilets', value: 35 },
-                    { name: 'Wheelchair Ramps', value: 47 },
-                    { name: 'Admin Lockers', value: 52 }
-                ];
-                
-                new Chart(lowNeedCtx, {
-                    type: 'pie',
-                    data: {
-                        labels: lowNeedData.map(item => item.name),
-                        datasets: [{
-                            data: lowNeedData.map(item => item.value),
-                            backgroundColor: ['#95a5a6', '#34495e', '#7f8c8d', '#bdc3c7', '#ecf0f1'],
-                            borderWidth: 3,
-                            borderColor: '#fff'
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                                labels: {
-                                    padding: 15,
-                                    usePointStyle: true
-                                }
-                            },
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return context.label + ': ' + context.parsed + ' needed';
-                                    }
-                                }
-                            }
-                        }
-                    }
-                });
-            }
-            
-            // Additional Needs Chart
-            const additionalNeedsCtx = document.getElementById('additionalNeedsChart');
-            if (additionalNeedsCtx) {
-                const additionalNeedsData = [
-                    { name: 'WASH & Sanitation', value: 25, color: '#e74c3c' },
-                    { name: 'Safety & Security', value: 20, color: '#3498db' },
-                    { name: 'Accessibility', value: 18, color: '#2ecc71' },
-                    { name: 'Technology & ICT', value: 15, color: '#f39c12' },
-                    { name: 'Infrastructure', value: 12, color: '#9b59b6' },
-                    { name: 'Maintenance', value: 8, color: '#e67e22' },
-                    { name: 'Equipment', value: 6, color: '#1abc9c' },
-                    { name: 'Outdoor Spaces', value: 4, color: '#34495e' }
-                ];
-                
-                new Chart(additionalNeedsCtx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: additionalNeedsData.map(item => item.name),
-                        datasets: [{
-                            data: additionalNeedsData.map(item => item.value),
-                            backgroundColor: additionalNeedsData.map(item => item.color),
-                            borderWidth: 3,
-                            borderColor: '#fff',
-                            hoverBorderWidth: 4
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        cutout: '50%',
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                                labels: {
-                                    padding: 15,
-                                    usePointStyle: true,
-                                    font: {
-                                        size: 11
-                                    }
-                                }
-                            },
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                        const percentage = ((context.parsed / total) * 100).toFixed(1);
-                                        return context.label + ': ' + context.parsed + ' mentions (' + percentage + '%)';
-                                    }
-                                }
-                            }
-                        }
-                    }
-                });
-            }
+                }
+            });
         }
 
+        // Function to create Schools Count Chart (bar)
+        function createSchoolsChart() {
+            const ctx = document.getElementById('schoolsChart').getContext('2d');
+            const communeNames = Object.keys(communesData);
+            const schoolsData = communeNames.map(commune => communesData[commune].schools);
+            const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6'];
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: communeNames,
+                    datasets: [{
+                        label: 'Number of Schools',
+                        data: schoolsData,
+                        backgroundColor: colors,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to create Infrastructure Comparison Chart (bar)
+        function createInfrastructureChart() {
+            const ctx = document.getElementById('infrastructureChart').getContext('2d');
+            const communeNames = Object.keys(communesData);
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: communeNames,
+                    datasets: [
+                        {
+                            label: 'Students',
+                            data: communeNames.map(commune => communesData[commune].students),
+                            backgroundColor: 'rgba(231, 76, 60, 0.8)'
+                        },
+                        {
+                            label: 'Classrooms × 60',
+                            data: communeNames.map(commune => communesData[commune].classrooms * 60),
+                            backgroundColor: 'rgba(52, 152, 219, 0.8)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to create Technology Equipment Chart (grouped bar)
+        function createTechnologyChart() {
+            const ctx = document.getElementById('technologyChart').getContext('2d');
+            const communeNames = Object.keys(communesData);
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: communeNames,
+                    datasets: [
+                        {
+                            label: 'Projectors',
+                            data: communeNames.map(commune => communesData[commune].projectors),
+                            backgroundColor: 'rgba(52, 152, 219, 0.8)'
+                        },
+                        {
+                            label: 'Computers',
+                            data: communeNames.map(commune => communesData[commune].computers),
+                            backgroundColor: 'rgba(231, 76, 60, 0.8)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to create High Need Items Chart (pie)
+        function createHighNeedChart() {
+            const ctx = document.getElementById('highNeedChart').getContext('2d');
+            const highNeedData = [
+                { name: 'Security Cameras', value: 419 },
+                { name: 'Windows to Replace', value: 447 },
+                { name: 'Projectors', value: 375 },
+                { name: 'Screens 72"', value: 310 },
+                { name: 'Student Toilets', value: 268 }
+            ];
+            
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: highNeedData.map(item => item.name),
+                    datasets: [{
+                        data: highNeedData.map(item => item.value),
+                        backgroundColor: ['#e74c3c', '#3498db', '#f39c12', '#2ecc71', '#9b59b6'],
+                        borderWidth: 3,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + ' needed';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to create Low Need Items Chart (pie)
+        function createLowNeedChart() {
+            const ctx = document.getElementById('lowNeedChart').getContext('2d');
+            const lowNeedData = [
+                { name: 'Special Ed Rooms', value: 12 },
+                { name: 'Admin Buildings', value: 15 },
+                { name: 'Accessible Toilets', value: 35 },
+                { name: 'Wheelchair Ramps', value: 47 },
+                { name: 'Admin Lockers', value: 52 }
+            ];
+            
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: lowNeedData.map(item => item.name),
+                    datasets: [{
+                        data: lowNeedData.map(item => item.value),
+                        backgroundColor: ['#95a5a6', '#34495e', '#7f8c8d', '#bdc3c7', '#ecf0f1'],
+                        borderWidth: 3,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + ' needed';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to create Additional Needs Chart (doughnut)
+        function createAdditionalNeedsChart() {
+            const ctx = document.getElementById('additionalNeedsChart').getContext('2d');
+            const additionalNeedsData = [
+                { name: 'WASH & Sanitation', value: 25, color: '#e74c3c' },
+                { name: 'Safety & Security', value: 20, color: '#3498db' },
+                { name: 'Accessibility', value: 18, color: '#2ecc71' },
+                { name: 'Technology & ICT', value: 15, color: '#f39c12' },
+                { name: 'Infrastructure', value: 12, color: '#9b59b6' },
+                { name: 'Maintenance', value: 8, color: '#e67e22' },
+                { name: 'Equipment', value: 6, color: '#1abc9c' },
+                { name: 'Outdoor Spaces', value: 4, color: '#34495e' }
+            ];
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: additionalNeedsData.map(item => item.name),
+                    datasets: [{
+                        data: additionalNeedsData.map(item => item.value),
+                        backgroundColor: additionalNeedsData.map(item => item.color),
+                        borderWidth: 3,
+                        borderColor: '#fff',
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '50%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                usePointStyle: true,
+                                font: {
+                                    size: 11
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const total = context.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((context.raw / total) * 100).toFixed(1);
+                                    return context.label + ': ' + context.raw + ' mentions (' + percentage + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to display commune cards
         function displayCommuneCards() {
             const container = document.getElementById('communeCards');
             const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6'];
@@ -854,12 +913,26 @@
             }).join('');
         }
 
+        // Function to set up event listeners
         function setupEventListeners() {
-            document.getElementById('communeSelect').addEventListener('change', updateSchoolsList);
-            document.getElementById('schoolSelect').addEventListener('change', showSchoolDetails);
-            document.getElementById('categorySelect').addEventListener('change', showSchoolDetails);
+            const communeSelect = document.getElementById('communeSelect');
+            const schoolSelect = document.getElementById('schoolSelect');
+            const categorySelect = document.getElementById('categorySelect');
+            
+            if (communeSelect) {
+                communeSelect.addEventListener('change', updateSchoolsList);
+            }
+            
+            if (schoolSelect) {
+                schoolSelect.addEventListener('change', showSchoolDetails);
+            }
+            
+            if (categorySelect) {
+                categorySelect.addEventListener('change', showCategoryDetails);
+            }
         }
 
+        // Function to update schools list based on selected commune
         function updateSchoolsList() {
             const communeSelect = document.getElementById('communeSelect');
             const schoolSelect = document.getElementById('schoolSelect');
@@ -876,18 +949,18 @@
                 });
             }
             
-            document.getElementById('schoolDetails').innerHTML = '<p>Select a school to view detailed information</p>';
+            document.getElementById('schoolDetails').innerHTML = '<p>Select a school to view detailed information or a category to view comprehensive statistics</p>';
         }
 
+        // Function to show school details
         function showSchoolDetails() {
             const schoolSelect = document.getElementById('schoolSelect');
             const categorySelect = document.getElementById('categorySelect');
             const schoolValue = schoolSelect.value;
-            const categoryValue = categorySelect.value;
             
-            if (categoryValue && !schoolValue) {
-                displayCategoryStatistics(categoryValue);
-                return;
+            // Reset category selection if school is selected
+            if (schoolValue && categorySelect.value) {
+                categorySelect.value = "";
             }
             
             if (!schoolValue) {
@@ -900,9 +973,84 @@
             const index = parseInt(parts[1]);
             const school = allSchoolsData[commune][index];
             
-            displaySchoolInfo(school, commune, categoryValue);
+            displaySchoolInfo(school, commune);
         }
 
+        // Function to show category details
+        function showCategoryDetails() {
+            const schoolSelect = document.getElementById('schoolSelect');
+            const categorySelect = document.getElementById('categorySelect');
+            const categoryValue = categorySelect.value;
+            
+            // Reset school selection if category is selected
+            if (categoryValue && schoolSelect.value) {
+                schoolSelect.value = "";
+            }
+            
+            if (!categoryValue) {
+                document.getElementById('schoolDetails').innerHTML = '<p>Select a school to view detailed information or a category to view statistics</p>';
+                return;
+            }
+            
+            displayCategoryStatistics(categoryValue);
+        }
+
+        // Function to display school information
+        function displaySchoolInfo(school, commune) {
+            const detailsContainer = document.getElementById('schoolDetails');
+            
+            // Get commune-specific needs data 
+            let communeNeeds = {};
+            Object.keys(categoryData).forEach(category => {
+                Object.keys(categoryData[category].data).forEach(need => {
+                    if (categoryData[category].data[need].commune_breakdown && 
+                        categoryData[category].data[need].commune_breakdown[commune]) {
+                        communeNeeds[need] = categoryData[category].data[need].commune_breakdown[commune];
+                    }
+                });
+            });
+            
+            let html = `
+                <div class="school-info">
+                    <div class="school-header">
+                        <div class="school-name">${school.name}</div>
+                        <div class="school-commune">${commune} • ${school.students.toLocaleString()} students • ${school.classrooms || 'N/A'} classrooms</div>
+                        ${school.principal ? '<div class="school-commune">Principal: ' + school.principal + (school.phone ? ' • Phone: ' + school.phone : '') + '</div>' : ''}
+                    </div>
+                    <div class="needs-grid">
+                        <div class="need-category">
+                            <h4>School Overview</h4>
+                            <div class="need-item">Total Students: ${school.students.toLocaleString()}</div>
+                            <div class="need-item">Current Classrooms: ${school.classrooms || 'Not specified'}</div>
+                            <div class="need-item">Students per Classroom: ${school.classrooms ? Math.round(school.students / school.classrooms) : 'N/A'}</div>
+                            <div class="need-item">Commune: ${commune}</div>
+                        </div>
+                        <div class="need-category">
+                            <h4>Infrastructure Needs</h4>
+                            <div class="need-item">Based on ${commune} assessment data:</div>
+                            <div class="need-item">WASH improvements required</div>
+                            <div class="need-item">Accessibility upgrades needed</div>
+                            <div class="need-item">Technology equipment required</div>
+                        </div>
+                        <div class="need-category">
+                            <h4>Compliance Status</h4>
+                            <div class="need-item" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); padding: 12px; margin: 8px 0; border-left: 4px solid #e74c3c;">
+                                <strong>WASH (WHO/UNICEF):</strong> <span style="color: #e74c3c;">Non-compliant</span><br>
+                                <em>Toilet ratio and handwashing facilities below standards</em>
+                            </div>
+                            <div class="need-item" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); padding: 12px; margin: 8px 0; border-left: 4px solid #f39c12;">
+                                <strong>Accessibility (UNESCO):</strong> <span style="color: #f39c12;">Partial/Non-compliant</span><br>
+                                <em>Missing ramps, accessible toilets, and signage</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            detailsContainer.innerHTML = html;
+        }
+
+        // Function to display category statistics
         function displayCategoryStatistics(category) {
             const detailsContainer = document.getElementById('schoolDetails');
             const categoryInfo = categoryData[category];
@@ -948,38 +1096,6 @@
             });
             
             html += '</div></div>';
-            detailsContainer.innerHTML = html;
-        }
-
-        function displaySchoolInfo(school, commune, filterCategory = null) {
-            const detailsContainer = document.getElementById('schoolDetails');
-            
-            let html = `
-                <div class="school-info">
-                    <div class="school-header">
-                        <div class="school-name">${school.name}</div>
-                        <div class="school-commune">${commune} • ${school.students.toLocaleString()} students • ${school.classrooms || 'N/A'} classrooms</div>
-                        ${school.principal ? '<div class="school-commune">Principal: ' + school.principal + (school.phone ? ' • Phone: ' + school.phone : '') + '</div>' : ''}
-                    </div>
-                    <div class="needs-grid">
-                        <div class="need-category">
-                            <h4>School Overview</h4>
-                            <div class="need-item">Total Students: ${school.students.toLocaleString()}</div>
-                            <div class="need-item">Current Classrooms: ${school.classrooms || 'Not specified'}</div>
-                            <div class="need-item">Students per Classroom: ${school.classrooms ? Math.round(school.students / school.classrooms) : 'N/A'}</div>
-                            <div class="need-item">Commune: ${commune}</div>
-                        </div>
-                        <div class="need-category">
-                            <h4>Infrastructure Needs</h4>
-                            <div class="need-item">Needs assessment based on commune data</div>
-                            <div class="need-item">WASH improvements required</div>
-                            <div class="need-item">Accessibility upgrades needed</div>
-                            <div class="need-item">Technology equipment required</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            
             detailsContainer.innerHTML = html;
         }
     </script>
